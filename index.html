@@ -1,0 +1,53 @@
+<html>
+
+<head>
+    <title>HTML and JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+
+            slides.forEach((slide, i) => {
+                slide.style.display = i === index ? 'flex' : 'none';
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % 6;
+            showSlide(currentSlide);
+        }
+
+        setInterval(nextSlide, 2000);
+    </script>
+</head>
+
+<body onLoad="startup()">
+    <div align="center">
+
+        <h1>Slide Show</h1>
+        <div class="slideshow-container">
+            <div class="slide fade">
+                <img src="broccoli.jpg" alt="Slide 1">
+            </div>
+            <div class="slide fade">
+                <img src="cabbage.jpg" alt="Slide 2">
+            </div>
+            <div class="slide fade">
+                <img src="cucumber.jpg" alt="Slide 3">
+            </div>
+            <div class="slide fade">
+                <img src="lettuce.jpg" alt="Slide 3">
+            </div>
+            <div class="slide fade">
+                <img src="spinach.jpg" alt="Slide 3">
+            </div>
+            <div class="slide fade">
+                <img src="watercress.jpg" alt="Slide 3">
+            </div>
+        </div>
+        <script src="./script.js"></script>
+</body>
+
+</html>
